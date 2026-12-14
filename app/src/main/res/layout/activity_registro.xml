@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F7F0E6">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:paddingTop="24dp"
+            android:paddingBottom="24dp">
+
+            <ImageView
+                android:id="@+id/imagenRegistro"
+                android:layout_width="120dp"
+                android:layout_height="100dp"
+                android:layout_marginBottom="12dp"
+                android:src="@drawable/libros"
+                android:contentDescription="Ilustración de libros"
+                android:scaleType="fitCenter" />
+
+            <TextView
+                android:id="@+id/textoTituloRegistro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="Crear cuenta"
+                android:textColor="#7B2D3B"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:text="Regístrate para acceder a tu biblioteca"
+                android:textColor="#3E2723"
+                android:textSize="15sp"
+                android:gravity="center" />
+
+            <!--Campo donde se introduce el nombre del usuario-->
+            <EditText
+                android:id="@+id/editTextNombreRegistro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:backgroundTint="#795548"
+                android:padding="12dp"
+                android:hint="Nombre"
+                android:inputType="textPersonName|textCapWords"
+                android:singleLine="true"
+                android:textColor="#3E2723" />
+
+            <!--Campo donde se introduce el correo electrónico-->
+            <EditText
+                android:id="@+id/editTextCorreoRegistro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:backgroundTint="#795548"
+                android:padding="12dp"
+                android:hint="Correo electrónico"
+                android:inputType="textEmailAddress"
+                android:singleLine="true"
+                android:textColor="#3E2723" />
+
+            <!--Campo de contraseña que oculta los caracteres escritos-->
+            <EditText
+                android:id="@+id/editTextContrasenaRegistro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:backgroundTint="#795548"
+                android:padding="12dp"
+                android:hint="Contraseña"
+                android:inputType="textPassword"
+                android:singleLine="true"
+                android:textColor="#3E2723" />
+
+            <!--Este campo permite repetir la contraseña para comprobar que coincide-->
+            <EditText
+                android:id="@+id/editTextRepetirContrasena"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:backgroundTint="#795548"
+                android:padding="12dp"
+                android:hint="Repetir contraseña"
+                android:inputType="textPassword"
+                android:singleLine="true"
+                android:textColor="#3E2723" />
+
+            <Button
+                android:id="@+id/btnCrearCuenta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="#7B2D3B"
+                android:text="Crear cuenta"
+                android:textSize="16sp" />
+
+            <!--Este indicador permanecerá oculto hasta que se realice el registro-->
+            <ProgressBar
+                android:id="@+id/progresoRegistro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/textoVolverLogin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:padding="8dp"
+                android:text="¿Ya tienes cuenta? Inicia sesión"
+                android:textColor="#7B2D3B"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
