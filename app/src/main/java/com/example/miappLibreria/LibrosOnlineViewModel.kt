@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.miappLibreria.data.LibroOnline
+import com.example.miappLibreria.data.DetalleLibroOnline
 import com.example.miappLibreria.data.RepositorioLibros
 import kotlinx.coroutines.launch
 import com.example.miappLibreria.LibroOnlineGuardado
@@ -99,6 +100,52 @@ class LibrosOnlineViewModel(application: Application) :
     fun cambiarFavorito(key: String, favorito: Boolean) {
         viewModelScope.launch {
             repositorio.cambiarFavorito(key, favorito)
+        }
+    }
+
+    //Guarda un libro de la biblioteca local a través del repositorio
+    fun guardarLibro(libro: Libro, alTerminar: (Boolean) -> Unit) {
+        viewModelScope.launch {
+            try {
+                repositorio.guardarLibro(libro)
+                alTerminar(true)
+            } catch (e: Exception) {
+                alTerminar(false)
+            }
+        }
+    }
+
+    //Obtiene los libros de la biblioteca local a través del repositorio
+    fun obtenerLibrosLocales(alTerminar: (List<Libro>) -> Unit) {
+        viewModelScope.launch {
+            try {
+                alTerminar(repositorio.obtenerLibrosLocales())
+            } catch (e: Exception) {
+                alTerminar(emptyList())
+            }
+        }
+    }
+
+    //Elimina un libro de la biblioteca local a través del repositorio
+    fun borrarLibro(libro: Libro, alTerminar: (Boolean) -> Unit) {
+        viewModelScope.launch {
+            try {
+                repositorio.borrarLibro(libro)
+                alTerminar(true)
+            } catch (e: Exception) {
+                alTerminar(false)
+            }
+        }
+    }
+
+    //Consulta los detalles de un libro a través del repositorio
+    fun obtenerDetalle(id: String, alTerminar: (DetalleLibroOnline?) -> Unit) {
+        viewModelScope.launch {
+            try {
+                alTerminar(repositorio.obtenerDetalle(id))
+            } catch (e: Exception) {
+                alTerminar(null)
+            }
         }
     }
 }

@@ -2,10 +2,12 @@ package com.example.miappLibreria.data
 
 import android.content.Context
 import com.example.miappLibreria.AppDatabase
+import com.example.miappLibreria.Libro
 import com.example.miappLibreria.LibroOnlineGuardado
 
 class RepositorioLibros(context: Context) {
 
+    //Aqui creo la variable baseDatos para acceder a la base de datos y así poder utilzar sus funciones
     private val baseDatos = AppDatabase.obtener(context)
 
     //Creo la función buscarLibros tal y como dice el nombre es para buscar libros
@@ -72,5 +74,25 @@ class RepositorioLibros(context: Context) {
                 portadaId = libro.portadaId
             )
         }
+    }
+
+    //Guarda un libro de la biblioteca local en Room
+    suspend fun guardarLibro(libro: Libro) {
+        baseDatos.libroDao().insertar(libro)
+    }
+
+    //Obtiene los libros locales guardados en Room
+    suspend fun obtenerLibrosLocales(): List<Libro> {
+        return baseDatos.libroDao().obtenerTodos()
+    }
+
+    // Con la siguiente función se elimina de la base de datos el libro que seleccionado
+    suspend fun borrarLibro(libro: Libro) {
+        baseDatos.libroDao().borrar(libro)
+    }
+
+    //Obtiene los detalles de un libro desde Open Library
+    suspend fun obtenerDetalle(id: String): DetalleLibroOnline {
+        return RetrofitClient.api.obtenerDetalle(id)
     }
 }

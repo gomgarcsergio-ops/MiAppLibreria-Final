@@ -1,8 +1,9 @@
-package com.example.miappLibreria
+﻿package com.example.miappLibreria
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.ViewModelProvider
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.widget.ArrayAdapter
@@ -10,8 +11,6 @@ import android.widget.Spinner
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
-import androidx.lifecycle.lifecycleScope
-import kotlinx.coroutines.launch
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -26,12 +25,11 @@ import android.widget.TextView
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.FirebaseFirestore
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var auth: FirebaseAuth
+    private lateinit var autenticacionViewModel: AutenticacionViewModel
+    private lateinit var librosViewModel: LibrosOnlineViewModel
 
     //Para emmpezar creo varibles para guardar la ruta de la foto y el archivo donde se hace
     private var fotoPath: String? = null
@@ -115,10 +113,12 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         //Instancia de Firebase Authentication y comprobación de la sesión
-        auth = FirebaseAuth.getInstance()
-        val usuario = auth.currentUser
+        autenticacionViewModel = ViewModelProvider(this)[AutenticacionViewModel::class.java]
+        librosViewModel = ViewModelProvider(this)[LibrosOnlineViewModel::class.java]
 
-        if (usuario == null) {
+        val uidUsuario = autenticacionViewModel.obtenerUidActual()
+
+        if (uidUsuario == null) {
             volverAlLogin()
             return
         }
@@ -126,7 +126,7 @@ class MainActivity : AppCompatActivity() {
         //La siguiente función sirve para que se pueda abrir la pantalla de perfil del usuario actual:
         findViewById<Button>(R.id.btnMiPerfil).setOnClickListener {
             val intent = Intent(this, PerfilActivity::class.java)
-            intent.putExtra("uid", usuario.uid)
+            intent.putExtra("uid", uidUsuario)
             startActivity(intent)
         }
 
@@ -146,32 +146,25 @@ class MainActivity : AppCompatActivity() {
         //Conecto con Firestore para recuperar el nombre del usuario registrado
         val textoSaludo = findViewById<TextView>(R.id.tvSaludoUsuario)
 
-        FirebaseFirestore.getInstance()
-            .collection("usuarios")
-            .document(usuario.uid)
-            .get()
-            .addOnSuccessListener { documento ->
-
-                val nombre = documento.getString("nombre")
-
-                textoSaludo.text = if (!nombre.isNullOrBlank()) {
-                    "¡HOLA  $nombre!"
-                } else {
-                    "Hola"
-                }
+        autenticacionViewModel.nombreUsuario.observe(this) { nombre ->
+            textoSaludo.text = if (!nombre.isNullOrBlank()) {
+                "Â¡HOLA  $nombre!"
+            } else {
+                "Hola"
             }
-            .addOnFailureListener {
+        }
+
+        autenticacionViewModel.mensaje.observe(this) { mensaje ->
+            if (!mensaje.isNullOrBlank()) {
                 textoSaludo.text = "Hola"
-                Toast.makeText(
-                    this,
-                    "No se ha podido cargar tu perfil",
-                    Toast.LENGTH_SHORT
-                ).show()
+                Toast.makeText(this, mensaje, Toast.LENGTH_SHORT).show()
             }
+        }
 
+        autenticacionViewModel.cargarNombreUsuario(uidUsuario)
         //Con este botón cierro la sesión actual y vuelvo al Login
         findViewById<Button>(R.id.btnCerrarSesion).setOnClickListener {
-            auth.signOut()
+            autenticacionViewModel.cerrarSesion()
             volverAlLogin()
         }
 
@@ -203,8 +196,6 @@ class MainActivity : AppCompatActivity() {
             pulsarBotonUbicacion()
         }
 
-        //Aqui creo la variable baseDatos para acceder a la base de datos y así poder utilzar sus funciones
-        val baseDatos = AppDatabase.obtener(this)
         val spinner = findViewById<Spinner>(R.id.spinner)
 
         val generos = arrayOf(
@@ -271,28 +262,34 @@ class MainActivity : AppCompatActivity() {
                     )
 
                     //Este bloque sirve para guardar el libro en la base de datos y después limpiar los campos
-                    lifecycleScope.launch {
-                        baseDatos.libroDao().insertar(libro)
+                    librosViewModel.guardarLibro(libro) { guardado ->
+                        if (guardado) {
+                            Toast.makeText(
+                                this@MainActivity,
+                                "Libro guardado: $titulo",
+                                Toast.LENGTH_SHORT
+                            ).show()
 
-                        Toast.makeText(
-                            this@MainActivity,
-                            "Libro guardado: $titulo",
-                            Toast.LENGTH_SHORT
-                        ).show()
+                            campoTitulo.text.clear()
+                            campoAutor.text.clear()
+                            campoDescripcion.text.clear()
 
-                        campoTitulo.text.clear()
-                        campoAutor.text.clear()
-                        campoDescripcion.text.clear()
+                            //Limpio la foto y la ubicación para el siguiente libro
+                            fotoPath = null
+                            latitud = null
+                            longitud = null
 
-                        //Limpio la foto y la ubicación para el siguiente libro
-                        fotoPath = null
-                        latitud = null
-                        longitud = null
+                            ivFoto.setImageDrawable(null)
+                            ivFoto.visibility = View.GONE
 
-                        ivFoto.setImageDrawable(null)
-                        ivFoto.visibility = View.GONE
-
-                        tvUbicacion.text = ""
+                            tvUbicacion.text = ""
+                        } else {
+                            Toast.makeText(
+                                this@MainActivity,
+                                "No se ha podido guardar el libro",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
                     }
                 }
             }

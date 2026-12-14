@@ -1,4 +1,7 @@
-package com.example.miappLibreria
+﻿package com.example.miappLibreria
+
+import android.content.Context
+import android.net.Uri
 
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
@@ -311,5 +314,14 @@ class RepositorioComunidad {
                     alCambiar(mensajes, null)
                 }
             }
+    }
+
+    //Sube una imagen a Cloudinary a través del servicio de subida
+    fun subirImagen(
+        context: Context,
+        uri: Uri,
+        alTerminar: (String?, String?) -> Unit
+    ) {
+        CloudinaryUploader.subirImagen(context.applicationContext, uri, alTerminar)
     }
 }

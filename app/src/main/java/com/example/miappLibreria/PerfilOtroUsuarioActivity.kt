@@ -1,4 +1,4 @@
-package com.example.miappLibreria
+﻿package com.example.miappLibreria
 
 import android.content.Intent
 import android.os.Bundle
@@ -11,11 +11,11 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import com.bumptech.glide.Glide
-import com.google.firebase.auth.FirebaseAuth
 
 class PerfilOtroUsuarioActivity : AppCompatActivity() {
 
     private lateinit var viewModel: PerfilViewModel
+    private lateinit var autenticacionViewModel: AutenticacionViewModel
     private lateinit var nombre: TextView
     private lateinit var descripcion: TextView
     private lateinit var foto: ImageView
@@ -46,6 +46,7 @@ class PerfilOtroUsuarioActivity : AppCompatActivity() {
 
         //ViewModel que carga los datos del perfil
         viewModel = ViewModelProvider(this)[PerfilViewModel::class.java]
+        autenticacionViewModel = ViewModelProvider(this)[AutenticacionViewModel::class.java]
 
         //Datos del perfil cuando llegan de Firestore
         viewModel.perfil.observe(this) { perfil ->
@@ -79,7 +80,7 @@ class PerfilOtroUsuarioActivity : AppCompatActivity() {
         //Abre el chat con el usuario seleccionado
         botonEnviarMensaje.setOnClickListener {
 
-            val usuarioActual = FirebaseAuth.getInstance().currentUser
+            val usuarioActual = autenticacionViewModel.obtenerUidActual()
 
             if (usuarioActual == null) {
                 Toast.makeText(this, "Debes iniciar sesión", Toast.LENGTH_SHORT).show()

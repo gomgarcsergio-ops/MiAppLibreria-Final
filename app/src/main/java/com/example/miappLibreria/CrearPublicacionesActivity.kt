@@ -1,4 +1,4 @@
-package com.example.miappLibreria
+﻿package com.example.miappLibreria
 
 import android.net.Uri
 import android.os.Bundle
@@ -13,7 +13,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import com.bumptech.glide.Glide
-import com.google.firebase.auth.FirebaseAuth
 
 class CrearPublicacionActivity : AppCompatActivity() {
 
@@ -49,9 +48,10 @@ class CrearPublicacionActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_crear_publicacion)
 
-        val usuario = FirebaseAuth.getInstance().currentUser
+        val autenticacionViewModel = ViewModelProvider(this)[AutenticacionViewModel::class.java]
+        val uidUsuario = autenticacionViewModel.obtenerUidActual()
 
-        if (usuario == null) {
+        if (uidUsuario == null) {
             Toast.makeText(this, "Debes iniciar sesión", Toast.LENGTH_SHORT).show()
             finish()
             return
@@ -128,7 +128,7 @@ class CrearPublicacionActivity : AppCompatActivity() {
 
                 //Publicación sin imagen
                 viewModel.crearPublicacionConImagen(
-                    usuario.uid,
+                    uidUsuario,
                     texto,
                     "",
                     libroKey,
@@ -142,7 +142,7 @@ class CrearPublicacionActivity : AppCompatActivity() {
                 botonPublicar.isEnabled = false
                 botonSeleccionarImagen.isEnabled = false
 
-                CloudinaryUploader.subirImagen(this, uri) { url, error ->
+                viewModel.subirImagen(this, uri) { url, error ->
 
                     runOnUiThread {
 
@@ -152,7 +152,7 @@ class CrearPublicacionActivity : AppCompatActivity() {
 
                             //Guarda la URL junto al texto de la publicación
                             viewModel.crearPublicacionConImagen(
-                                usuario.uid,
+                                uidUsuario,
                                 texto,
                                 url,
                                 libroKey,

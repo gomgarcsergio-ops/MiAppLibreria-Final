@@ -1,4 +1,4 @@
-package com.example.miappLibreria
+﻿package com.example.miappLibreria
 
 import android.content.Intent
 import android.os.Bundle
@@ -11,7 +11,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.firebase.auth.FirebaseAuth
 
 class FeedActivity : AppCompatActivity() {
 
@@ -25,15 +24,16 @@ class FeedActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_feed)
 
-        val usuario = FirebaseAuth.getInstance().currentUser
+        val autenticacionViewModel = ViewModelProvider(this)[AutenticacionViewModel::class.java]
+        val uidUsuario = autenticacionViewModel.obtenerUidActual()
 
-        if (usuario == null) {
+        if (uidUsuario == null) {
             Toast.makeText(this, "Debes iniciar sesión", Toast.LENGTH_SHORT).show()
             finish()
             return
         }
 
-        usuarioUid = usuario.uid
+        usuarioUid = uidUsuario
 
         val listaPublicaciones = findViewById<RecyclerView>(R.id.rvPublicaciones)
         progreso = findViewById(R.id.progresoFeed)

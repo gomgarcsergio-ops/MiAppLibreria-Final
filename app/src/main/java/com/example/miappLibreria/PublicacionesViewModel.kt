@@ -1,4 +1,7 @@
-package com.example.miappLibreria
+﻿package com.example.miappLibreria
+
+import android.content.Context
+import android.net.Uri
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -147,5 +150,14 @@ class PublicacionesViewModel : ViewModel() {
     override fun onCleared() {
         super.onCleared()
         detenerEscucha()
+    }
+
+    //Sube una imagen a Cloudinary a través del repositorio
+    fun subirImagen(
+        context: Context,
+        uri: Uri,
+        alTerminar: (String?, String?) -> Unit
+    ) {
+        repositorio.subirImagen(context, uri, alTerminar)
     }
 }

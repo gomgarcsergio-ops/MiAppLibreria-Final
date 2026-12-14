@@ -1,4 +1,4 @@
-package com.example.miappLibreria
+﻿package com.example.miappLibreria
 
 import android.os.Bundle
 import android.view.View
@@ -11,7 +11,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.firebase.auth.FirebaseAuth
 
 class ChatActivity : AppCompatActivity() {
 
@@ -32,18 +31,20 @@ class ChatActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_chat)
 
-        val usuario = FirebaseAuth.getInstance().currentUser
+        //Obtiene el usuario actual a través del ViewModel
+        val autenticacionViewModel = ViewModelProvider(this)[AutenticacionViewModel::class.java]
+        val uidSesion = autenticacionViewModel.obtenerUidActual()
         val uidRecibido = intent.getStringExtra("uidOtro")
 
-        if (usuario == null || uidRecibido.isNullOrBlank() ||
-            usuario.uid == uidRecibido
+        if (uidSesion == null || uidRecibido.isNullOrBlank() ||
+            uidSesion == uidRecibido
         ) {
             Toast.makeText(this, "No se ha podido abrir el chat", Toast.LENGTH_SHORT).show()
             finish()
             return
         }
 
-        uidActual = usuario.uid
+        uidActual = uidSesion
         uidOtro = uidRecibido
 
         //Relaciona los elementos del diseño con sus variables

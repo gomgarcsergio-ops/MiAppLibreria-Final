@@ -1,4 +1,4 @@
-package com.example.miappLibreria
+﻿package com.example.miappLibreria
 
 import android.content.Intent
 import android.os.Bundle
@@ -11,7 +11,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.firebase.auth.FirebaseAuth
 
 class UsuariosActivity : AppCompatActivity() {
 
@@ -23,9 +22,10 @@ class UsuariosActivity : AppCompatActivity() {
         setContentView(R.layout.activity_usuarios)
 
         //Para comprobar qué usuario ha iniciado sesión:
-        val usuario = FirebaseAuth.getInstance().currentUser
+        val autenticacionViewModel = ViewModelProvider(this)[AutenticacionViewModel::class.java]
+        val uidUsuario = autenticacionViewModel.obtenerUidActual()
 
-        if (usuario == null) {
+        if (uidUsuario == null) {
             Toast.makeText(this, "Inicia sesión para ver los usuarios", Toast.LENGTH_SHORT).show()
             finish()
             return
@@ -75,6 +75,6 @@ class UsuariosActivity : AppCompatActivity() {
         }
 
         //Para acabar se cargan los usuarios de la comunidad
-        viewModel.cargarUsuarios(usuario.uid)
+        viewModel.cargarUsuarios(uidUsuario)
     }
 }

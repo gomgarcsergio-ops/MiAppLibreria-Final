@@ -3,19 +3,18 @@ package com.example.miappLibreria
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.ViewModelProvider
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import android.widget.Button
 import android.widget.Toast
-import androidx.lifecycle.lifecycleScope
-import kotlinx.coroutines.launch
 import android.content.Intent
 
 class ListaLibrosActivity : AppCompatActivity() {
 
-    private lateinit var baseDatos: AppDatabase
+    private lateinit var librosViewModel: LibrosOnlineViewModel
     private lateinit var recyclerLibros: RecyclerView
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -23,7 +22,7 @@ class ListaLibrosActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_lista_libros)
 
-        baseDatos = AppDatabase.obtener(this)
+        librosViewModel = ViewModelProvider(this)[LibrosOnlineViewModel::class.java]
 
         recyclerLibros = findViewById(R.id.recyclerLibros)
 
@@ -64,30 +63,35 @@ class ListaLibrosActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
 
-        lifecycleScope.launch {
-            actualizarLista()
-        }
+        actualizarLista()
     }
 
     //Esta nueva funcion sirve para consultar libros guardados y actualizar la lista
-    private suspend fun actualizarLista() {
-        val librosActualizados = baseDatos.libroDao().obtenerTodos()
+    private fun actualizarLista() {
+        librosViewModel.obtenerLibrosLocales { librosActualizados ->
 
-        recyclerLibros.adapter = LibroAdapter(librosActualizados) { libroSeleccionado ->
+            recyclerLibros.adapter = LibroAdapter(librosActualizados) { libroSeleccionado ->
 
-            lifecycleScope.launch {
-                // Con la siguiente función se elimina de la base de datos el libro que seleccionado
-                baseDatos.libroDao().borrar(libroSeleccionado)
+                librosViewModel.borrarLibro(libroSeleccionado) { eliminado ->
 
-                //Se actualiza la lista para ver los libros que quedan:
-                actualizarLista()
+                    if (eliminado) {
+                        //Se actualiza la lista para ver los libros que quedan:
+                        actualizarLista()
 
-                // Se muestra un mensaje para confirmar que se ha eliminado el libro
-                Toast.makeText(
-                    this@ListaLibrosActivity,
-                    "Libro eliminado",
-                    Toast.LENGTH_SHORT
-                ).show()
+                        // Se muestra un mensaje para confirmar que se ha eliminado el libro
+                        Toast.makeText(
+                            this@ListaLibrosActivity,
+                            "Libro eliminado",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    } else {
+                        Toast.makeText(
+                            this@ListaLibrosActivity,
+                            "No se ha podido eliminar el libro",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
             }
         }
     }

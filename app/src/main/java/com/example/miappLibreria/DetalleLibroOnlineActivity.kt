@@ -1,4 +1,4 @@
-package com.example.miappLibreria
+﻿package com.example.miappLibreria
 
 import android.content.Intent
 import android.os.Bundle
@@ -9,9 +9,6 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.lifecycleScope
-import com.example.miappLibreria.data.RetrofitClient
-import kotlinx.coroutines.launch
 
 class DetalleLibroOnlineActivity : AppCompatActivity() {
 
@@ -98,11 +95,10 @@ class DetalleLibroOnlineActivity : AppCompatActivity() {
 
         val idLibro = claveLibro.substringAfterLast("/")
 
-        lifecycleScope.launch {
-            progreso.visibility = View.VISIBLE
+        progreso.visibility = View.VISIBLE
 
-            try {
-                val detalle = RetrofitClient.api.obtenerDetalle(idLibro)
+        viewModel.obtenerDetalle(idLibro) { detalle ->
+            if (detalle != null) {
 
                 val descripcionRecibida = when {
                     detalle.description == null -> null
@@ -116,6 +112,7 @@ class DetalleLibroOnlineActivity : AppCompatActivity() {
                 val portadaRecibida = detalle.covers?.firstOrNull()
 
                 //Conservo los datos anteriores si la API no devuelve alguno
+
                 viewModel.obtenerLibroGuardado(claveLibro) { libroGuardado ->
 
                     val libroParaGuardar = if (libroGuardado != null) {
@@ -139,6 +136,7 @@ class DetalleLibroOnlineActivity : AppCompatActivity() {
                     viewModel.guardarDetalle(libroParaGuardar)
 
                     //Actualizo el botón con el estado del favorito guardado
+
                     botonFavorito.text = if (libroParaGuardar.favorito) {
                         "Quitar de favoritos"
                     } else {
@@ -167,8 +165,9 @@ class DetalleLibroOnlineActivity : AppCompatActivity() {
                             .into(imagenPortada)
                     }
                 }
-            } catch (e: Exception) {
+            } else {
                 //Si falla Internet, intento mostrar los datos que ya estaban guardados en Room
+
                 viewModel.obtenerLibroGuardado(claveLibro) { libroGuardado ->
 
                     if (libroGuardado != null) {
@@ -196,9 +195,8 @@ class DetalleLibroOnlineActivity : AppCompatActivity() {
                             "No hay detalles guardados para este libro. Conéctate a Internet para consultarlos"
                     }
                 }
-            } finally {
-                progreso.visibility = View.GONE
             }
-        }
-    }
+
+            progreso.visibility = View.GONE
+        }    }
 }
