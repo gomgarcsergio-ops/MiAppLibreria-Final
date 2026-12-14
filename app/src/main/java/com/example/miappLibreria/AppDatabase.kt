@@ -10,7 +10,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 //Con @Database consigo indicar que esta clase es la base de datos y que utiliza la clase Libro
 @Database(
     entities = [Libro::class, LibroOnlineGuardado::class],
-    version = 5
+    version = 6
 )
 abstract class AppDatabase : RoomDatabase(){
 
@@ -70,6 +70,8 @@ abstract class AppDatabase : RoomDatabase(){
                     "biblioteca"
                 )
                     .addMigrations(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                    //versión 6 añade userId: se recrea la BD local (se pierden libros antiguos de prueba)
+                    .fallbackToDestructiveMigration()
                     .build()
 
                 INSTANCE = instancia
