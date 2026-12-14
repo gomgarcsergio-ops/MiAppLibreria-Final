@@ -12,6 +12,10 @@ data class Libro(
     //por cada libro que se cree
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
+
+    //uid del usuario dueño del libro (cada cuenta solo ve los suyos)
+    val userId: String,
+
     val titulo: String,
     val autor: String,
     val genero: String,

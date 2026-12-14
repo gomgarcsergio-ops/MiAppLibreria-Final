@@ -13,10 +13,10 @@ interface LibroDao {
     @Insert
     suspend fun insertar(libro: Libro)
 
-    //Con el @Query logro obtener todos los libros guardados y los primeros que muestra mi apliación
-    //son los creados más recientemente
-    @Query("SELECT * FROM libros ORDER BY id DESC")
-    suspend fun obtenerTodos(): List<Libro>
+    //Con el @Query logro obtener todos los libros guardados del usuario actual
+    //y los primeros que muestra mi apliación son los creados más recientemente
+    @Query("SELECT * FROM libros WHERE userId = :userId ORDER BY id DESC")
+    suspend fun obtenerTodos(userId: String): List<Libro>
 
     //Por último @Delete que se encarga de borrar de la base de datos el libro que recibe
     @Delete

@@ -2,11 +2,17 @@ package com.example.miappLibreria
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
-import androidx.room.PrimaryKey
 
-@Entity(tableName = "libros_online")
+@Entity(
+    tableName = "libros_online",
+    primaryKeys = ["userId", "key"]
+)
 data class LibroOnlineGuardado(
-    @PrimaryKey val key: String,
+
+    //uid del usuario (favoritos y datos guardados por cuenta)
+    val userId: String,
+
+    val key: String,
     val titulo: String,
     val autores: String,
 
