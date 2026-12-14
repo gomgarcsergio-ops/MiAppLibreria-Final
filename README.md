@@ -1,72 +1,70 @@
 # MiAppLibreria
 
-MiAppLibreria es una aplicación Android relacionada con los libros. Permite guardar libros propios, consultar libros de Internet y compartir lecturas con otras personas desde una pequeña comunidad.
+Aplicación Android de libros con una pequeña comunidad de lectores.
 
-En esta versión he mantenido las funciones de la biblioteca y he añadido perfiles, publicaciones y un chat entre usuarios.
+Proyecto final de Programación Multimedia y Dispositivos Móviles (DAM).  
+Alumno: Sergio Gomez Garcia – Diciembre 2026.
 
-## Qué se puede hacer con la aplicación
+Repositorio: https://github.com/gomgarcsergio-ops/MiAppLibreria-Final
 
-- Registrar una cuenta e iniciar sesión.
-- Guardar y consultar libros personales.
-- Añadir fotografías a las fichas de los libros y guardar su ubicación.
-- Buscar libros en Open Library y consultar sus datos.
-- Guardar libros online como favoritos.
-- Consultar los datos guardados cuando no hay conexión, dentro de las funciones que disponen de almacenamiento local.
-- Crear publicaciones de texto y añadir una imagen.
-- Compartir una obra de Open Library en una publicación.
-- Consultar las publicaciones de otros usuarios en un feed que se actualiza automáticamente.
-- Ver los perfiles de otros usuarios y enviarles mensajes privados.
-- Mantener el historial de los mensajes al salir del chat y volver a entrar.
+## Qué hace la app
 
-## Pantallas principales
+- Registro e inicio de sesión con Firebase Authentication
+- Libros personales con Room (foto y ubicación)
+- Búsqueda de libros en Open Library (Retrofit)
+- Favoritos guardados en el móvil
+- Perfiles de usuario
+- Publicaciones de texto e imagen (Cloudinary + Glide)
+- Compartir un libro de Open Library en una publicación
+- Feed de la comunidad en tiempo real
+- Chat privado entre dos usuarios en tiempo real
 
-- **Login y registro:** acceso a la aplicación y creación de una cuenta.
-- **Pantalla principal:** acceso a las funciones de la biblioteca.
-- **Lista y detalle de libros:** consultar los libros guardados en el dispositivo.
-- **Libros online y detalle:** buscar obras en Open Library y consultar más información.
-- **Feed:** ver las publicaciones de la comunidad.
-- **Crear publicación:** escribir un texto y, de forma opcional, adjuntar una imagen o un libro.
-- **Mi perfil:** consultar la información del perfil.
-- **Usuarios:** ver a las demás personas registradas.
-- **Perfil de otro usuario:** consultar su información y abrir un chat.
-- **Chat:** intercambiar mensajes privados en tiempo real.
+## Tecnologías
 
-## Tecnologías utilizadas
+- Kotlin / Android
+- Room
+- Retrofit + Gson
+- Firebase Authentication
+- Cloud Firestore
+- Cloudinary
+- Glide
 
-- **Kotlin y Android Studio:** desarrollo de la aplicación.
-- **Room:** guardar los libros en el dispositivo.
-- **Retrofit y Gson:** consultar y leer los datos de Open Library.
-- **Open Library:** catálogo online de libros.
-- **Firebase Authentication:** registro e inicio de sesión.
-- **Cloud Firestore:** guardar perfiles, publicaciones, conversaciones y mensajes.
-- **Cloudinary:** guardar las imágenes de las publicaciones.
-- **Glide:** mostrar imágenes dentro de la aplicación.
+## Organización del código
 
-## Cómo está organizado el proyecto
+- Activities: pantallas de la aplicación
+- ViewModels: estado de la pantalla (carga, error, datos)
+- Repositorios: acceso a los datos
+  - RepositorioLibros: libros locales y online
+  - RepositorioComunidad: perfiles, publicaciones, chat e imágenes
+  - RepositorioAutenticacion: login, registro y cierre de sesión
 
-- `app/src/main/java/com/example/miappLibreria/`: contiene las Activities, los modelos, los adaptadores, los ViewModels y los repositorios.
-- `app/src/main/res/layout/`: contiene los diseños XML de las pantallas.
-- `RepositorioLibros`: reúne las operaciones relacionadas con los libros y sus datos guardados.
-- `RepositorioComunidad`: reúne las operaciones de la comunidad con Firestore.
-- `LibrosOnlineViewModel`, `PublicacionesViewModel`, `ChatViewModel`, `PerfilViewModel` y `UsuarioViewModel`: gestionan los datos que muestran distintas pantallas.
+Las Activities no hablan directamente con Firestore ni con Cloudinary.
+Piden los datos al ViewModel y este al Repository.
 
-## Cómo abrir y ejecutar la aplicación
+## Cómo abrir el proyecto
 
-1. Descargar o clonar este repositorio.
-2. Abrir la carpeta del proyecto desde Android Studio.
-3. Esperar a que termine la sincronización de Gradle.
-4. Ejecutar la aplicación en un emulador o en un dispositivo Android.
+1. Abrir la carpeta del proyecto en Android Studio
+2. Esperar a que termine la sincronización de Gradle
+3. Ejecutar en un emulador o en un dispositivo Android
 
-El proyecto incluye el archivo `app/google-services.json` para la configuración de Firebase. Para utilizar las funciones online es necesario que los servicios de Firebase y Cloudinary sigan disponibles y estén configurados para este proyecto.
+El archivo `app/google-services.json` está incluido para Firebase.
+Para usar la comunidad hace falta conexión a Internet.
 
-Para generar un APK desde Android Studio, se puede utilizar **Build → Build APK(s)**.
+## Cómo generar el APK
 
-## Pruebas realizadas
+En Android Studio: **Build → Build APK(s)**  
+(o `Build → Build Bundle(s) / APK(s) → Build APK(s)`).
 
-La aplicación se ha probado con dos cuentas distintas. Entre las comprobaciones realizadas están la creación y eliminación de publicaciones propias, la visualización de publicaciones desde la otra cuenta, el envío y recepción de mensajes en ambos sentidos, la conservación del historial del chat y la publicación de libros encontrados en Open Library.
+## Cuentas de prueba
 
-También se ha comprobado que la aplicación compila correctamente mediante Gradle.
+Para probar el feed y el chat en tiempo real hace falta usar dos cuentas
+(por ejemplo un emulador y un móvil, o dos emuladores).
 
-## Versión final
+| | Cuenta 1 | Cuenta 2 |
+|---|----------|----------|
+| Correo | (pon aquí el correo real) | (pon aquí el correo real) |
+| Contraseña | (pon aquí la contraseña) | (pon aquí la contraseña) |
 
-La versión que se presenta para la entrega está identificada con la etiqueta Git **`v-final`**.
+## Autor
+
+Sergio Gomez Garcia – DAM
