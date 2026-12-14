@@ -17,11 +17,12 @@ class RepositorioLibros(context: Context) {
     }
 
     //Para guardar los libros encontrados sin perder los datos que ya tenía:
-    suspend fun guardarLibros(libros: List<LibroOnline>) {
+    suspend fun guardarLibros(userId: String, libros: List<LibroOnline>) {
         val librosGuardados = libros.map { libro ->
-            val anterior = baseDatos.libroOnlineDao().obtenerPorKey(libro.key)
+            val anterior = baseDatos.libroOnlineDao().obtenerPorKey(userId, libro.key)
 
             LibroOnlineGuardado(
+                userId = userId,
                 key = libro.key,
                 titulo = libro.title,
                 autores = libro.autores?.joinToString(", ")
@@ -36,8 +37,8 @@ class RepositorioLibros(context: Context) {
     }
 
     //La siguiente función sirve para buscar en Room los libros guardados cuando no hay conexión
-    suspend fun buscarLibrosGuardados(titulo: String): List<LibroOnline> {
-        return baseDatos.libroOnlineDao().buscarPorTitulo(titulo).map { libro ->
+    suspend fun buscarLibrosGuardados(userId: String, titulo: String): List<LibroOnline> {
+        return baseDatos.libroOnlineDao().buscarPorTitulo(userId, titulo).map { libro ->
             LibroOnline(
                 key = libro.key,
                 title = libro.titulo,
@@ -49,8 +50,8 @@ class RepositorioLibros(context: Context) {
     }
 
     //Esta función sirve para obtener los datos de un libro que ya esté guardado en Room
-    suspend fun obtenerLibroGuardado(key: String): LibroOnlineGuardado? {
-        return baseDatos.libroOnlineDao().obtenerPorKey(key)
+    suspend fun obtenerLibroGuardado(userId: String, key: String): LibroOnlineGuardado? {
+        return baseDatos.libroOnlineDao().obtenerPorKey(userId, key)
     }
 
     //Con esta función guardo los detalles del libro, conservando también si está marcado como favorito
@@ -59,13 +60,13 @@ class RepositorioLibros(context: Context) {
     }
 
     //Para cambiar el estado de favorito de un libro:
-    suspend fun cambiarFavorito(key: String, favorito: Boolean) {
-        baseDatos.libroOnlineDao().cambiarFavorito(key, favorito)
+    suspend fun cambiarFavorito(userId: String, key: String, favorito: Boolean) {
+        baseDatos.libroOnlineDao().cambiarFavorito(userId, key, favorito)
     }
 
     //Y por último obtengo los libros marcados como favoritos
-    suspend fun obtenerFavoritos(): List<LibroOnline> {
-        return baseDatos.libroOnlineDao().obtenerFavoritos().map { libro ->
+    suspend fun obtenerFavoritos(userId: String): List<LibroOnline> {
+        return baseDatos.libroOnlineDao().obtenerFavoritos(userId).map { libro ->
             LibroOnline(
                 key = libro.key,
                 title = libro.titulo,
@@ -82,8 +83,8 @@ class RepositorioLibros(context: Context) {
     }
 
     //Obtiene los libros locales guardados en Room
-    suspend fun obtenerLibrosLocales(): List<Libro> {
-        return baseDatos.libroDao().obtenerTodos()
+    suspend fun obtenerLibrosLocales(userId: String): List<Libro> {
+        return baseDatos.libroDao().obtenerTodos(userId)
     }
 
     // Con la siguiente función se elimina de la base de datos el libro que seleccionado
