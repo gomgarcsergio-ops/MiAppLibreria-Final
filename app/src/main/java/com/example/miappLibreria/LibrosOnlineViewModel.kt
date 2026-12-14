@@ -25,7 +25,7 @@ class LibrosOnlineViewModel(application: Application) :
 
     //Esta función se encarga de buscar libros en Internet y si falla la conexión, intenta
     //recuperarlos de Room
-    fun buscar(titulo: String, alTerminar: () -> Unit) {
+    fun buscar(userId: String, titulo: String, alTerminar: () -> Unit) {
         viewModelScope.launch {
             cargando = true
             mensaje = ""
@@ -36,12 +36,12 @@ class LibrosOnlineViewModel(application: Application) :
                 if (libros.isEmpty()) {
                     mensaje = "No se han encontrado libros"
                 } else {
-                    repositorio.guardarLibros(libros)
+                    repositorio.guardarLibros(userId, libros)
                     mensaje = "Libros encontrados: ${libros.size}"
                 }
             } catch (e: Exception) {
                 try {
-                    libros = repositorio.buscarLibrosGuardados(titulo)
+                    libros = repositorio.buscarLibrosGuardados(userId, titulo)
 
                     mensaje = if (libros.isEmpty()) {
                         "No hay libros guardados para esta búsqueda"
@@ -60,13 +60,13 @@ class LibrosOnlineViewModel(application: Application) :
     }
 
     //Esta segunda función sirve para obtener los libros guardados como favoritos
-    fun obtenerFavoritos(alTerminar: () -> Unit) {
+    fun obtenerFavoritos(userId: String, alTerminar: () -> Unit) {
         viewModelScope.launch {
             cargando = true
             mensaje = ""
 
             try {
-                libros = repositorio.obtenerFavoritos()
+                libros = repositorio.obtenerFavoritos(userId)
                 mensaje = "Libros favoritos: ${libros.size}"
             } catch (e: Exception) {
                 libros = emptyList()
@@ -80,11 +80,12 @@ class LibrosOnlineViewModel(application: Application) :
 
     //Esta función sirve para consultar los datos guardados de un libro
     fun obtenerLibroGuardado(
+        userId: String,
         key: String,
         alTerminar: (LibroOnlineGuardado?) -> Unit
     ) {
         viewModelScope.launch {
-            val libro = repositorio.obtenerLibroGuardado(key)
+            val libro = repositorio.obtenerLibroGuardado(userId, key)
             alTerminar(libro)
         }
     }
@@ -97,9 +98,9 @@ class LibrosOnlineViewModel(application: Application) :
     }
 
     //Aquí cambio el estado de favorito del libro seleccionado
-    fun cambiarFavorito(key: String, favorito: Boolean) {
+    fun cambiarFavorito(userId: String, key: String, favorito: Boolean) {
         viewModelScope.launch {
-            repositorio.cambiarFavorito(key, favorito)
+            repositorio.cambiarFavorito(userId, key, favorito)
         }
     }
 
@@ -116,10 +117,10 @@ class LibrosOnlineViewModel(application: Application) :
     }
 
     //Obtiene los libros de la biblioteca local a través del repositorio
-    fun obtenerLibrosLocales(alTerminar: (List<Libro>) -> Unit) {
+    fun obtenerLibrosLocales(userId: String, alTerminar: (List<Libro>) -> Unit) {
         viewModelScope.launch {
             try {
-                alTerminar(repositorio.obtenerLibrosLocales())
+                alTerminar(repositorio.obtenerLibrosLocales(userId))
             } catch (e: Exception) {
                 alTerminar(emptyList())
             }
