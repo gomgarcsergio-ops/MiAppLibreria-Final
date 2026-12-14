@@ -1,17 +1,17 @@
 # MiAppLibreria
 
-MiAppLibreria es una aplicación Android relacionada con los libros. La idea es poder guardar libros propios, consultar libros de Internet y compartir lecturas con otras personas desde una pequeña comunidad.
+MiAppLibreria es una aplicación Android relacionada con los libros. Permite guardar libros propios, consultar libros de Internet y compartir lecturas con otras personas desde una pequeña comunidad.
 
-En esta versión he mantenido las funciones que ya tenía y he añadido perfiles, publicaciones y un chat entre usuarios.
+En esta versión he mantenido las funciones de la biblioteca y he añadido perfiles, publicaciones y un chat entre usuarios.
 
 ## Qué se puede hacer con la aplicación
 
 - Registrar una cuenta e iniciar sesión.
 - Guardar y consultar libros personales.
-- Añadir fotografías a los fichas de libros y guardar su ubicación.
+- Añadir fotografías a las fichas de los libros y guardar su ubicación.
 - Buscar libros en Open Library y consultar sus datos.
 - Guardar libros online como favoritos.
-- Consultar los datos que ya se habían guardado cuando no hay conexión.
+- Consultar los datos guardados cuando no hay conexión, dentro de las funciones que disponen de almacenamiento local.
 - Crear publicaciones de texto y añadir una imagen.
 - Compartir una obra de Open Library en una publicación.
 - Consultar las publicaciones de otros usuarios en un feed que se actualiza automáticamente.
@@ -26,7 +26,7 @@ En esta versión he mantenido las funciones que ya tenía y he añadido perfiles
 - **Libros online y detalle:** buscar obras en Open Library y consultar más información.
 - **Feed:** ver las publicaciones de la comunidad.
 - **Crear publicación:** escribir un texto y, de forma opcional, adjuntar una imagen o un libro.
-- **Mi perfil:** consultar y modificar los datos del perfil.
+- **Mi perfil:** consultar la información del perfil.
 - **Usuarios:** ver a las demás personas registradas.
 - **Perfil de otro usuario:** consultar su información y abrir un chat.
 - **Chat:** intercambiar mensajes privados en tiempo real.
@@ -60,10 +60,6 @@ En esta versión he mantenido las funciones que ya tenía y he añadido perfiles
 El proyecto incluye el archivo `app/google-services.json` para la configuración de Firebase. Para utilizar las funciones online es necesario que los servicios de Firebase y Cloudinary sigan disponibles y estén configurados para este proyecto.
 
 Para generar un APK desde Android Studio, se puede utilizar **Build → Build APK(s)**.
-
-## Capturas de la aplicación
-
-Antes de la entrega se añadirán aquí capturas reales de las pantallas principales: biblioteca, búsqueda online, feed de la comunidad, creación de publicaciones, perfil y chat.
 
 ## Pruebas realizadas
 
