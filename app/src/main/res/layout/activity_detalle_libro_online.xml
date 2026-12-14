@@ -66,6 +66,17 @@
         android:layout_marginBottom="8dp"
         android:backgroundTint="#7B2D3B"
         android:text="Añadir a favoritos"
+        app:layout_constraintBottom_toTopOf="@id/botonCompartirDetalle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+        android:id="@+id/botonCompartirDetalle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:backgroundTint="#7B2D3B"
+        android:text="Compartir en comunidad"
         app:layout_constraintBottom_toTopOf="@id/botonVolverDetalle"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />

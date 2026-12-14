@@ -50,6 +50,32 @@
                 android:textStyle="bold"
                 android:gravity="center" />
 
+            <!--Botón para acceder al perfil del usuario-->
+            <Button
+                android:id="@+id/btnMiPerfil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:backgroundTint="#7B2D3B"
+                android:text="Mi perfil" />
+
+            <!--Botón para consultar los usuarios de la comunidad-->
+            <Button
+                android:id="@+id/btnUsuarios"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:backgroundTint="#7B2D3B"
+                android:text="Ver usuarios" />
+
+            <Button
+                android:id="@+id/btnFeed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:backgroundTint="#7B2D3B"
+                android:text="Comunidad literaria" />
+
             <TextView
                 android:id="@+id/textView"
                 android:layout_width="wrap_content"

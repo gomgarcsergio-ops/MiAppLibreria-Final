@@ -54,6 +54,41 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!--Pantalla para consultar y editar el perfil del usuario-->
+        <activity
+            android:name=".PerfilActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!--Pantalla con la lista de usuarios de la comunidad-->
+        <activity
+            android:name=".UsuariosActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!--Pantalla para consultar el perfil de otro usuario-->
+        <activity
+            android:name=".PerfilOtroUsuarioActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Pantalla de publicaciones de la comunidad -->
+        <activity
+            android:name=".FeedActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Pantalla para crear publicaciones -->
+        <activity
+            android:name=".CrearPublicacionActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ChatActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
         <activity
             android:name=".ListaLibrosActivity"
             android:exported="false"

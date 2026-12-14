@@ -91,7 +91,7 @@ class MainActivity : AppCompatActivity() {
     private var latitud: Double? = null
     private var longitud: Double? = null
 
-    //Y estos son los permisos necesarios para obtener la ubicación
+    //Permisos necesarios para obtener la ubicación:
     private val pedirPermisosUbicacion = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { resultado ->
@@ -114,13 +114,33 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
-        //Obtengo la instancia de Firebase Authentication y compruebo la sesión
+        //Instancia de Firebase Authentication y comprobación de la sesión
         auth = FirebaseAuth.getInstance()
         val usuario = auth.currentUser
 
         if (usuario == null) {
             volverAlLogin()
             return
+        }
+
+        //La siguiente función sirve para que se pueda abrir la pantalla de perfil del usuario actual:
+        findViewById<Button>(R.id.btnMiPerfil).setOnClickListener {
+            val intent = Intent(this, PerfilActivity::class.java)
+            intent.putExtra("uid", usuario.uid)
+            startActivity(intent)
+        }
+
+        //Abro la lista de usuarios de la comunidad
+        findViewById<Button>(R.id.btnUsuarios).setOnClickListener {
+            startActivity(
+                Intent(this, UsuariosActivity::class.java)
+            )
+        }
+
+        findViewById<Button>(R.id.btnFeed).setOnClickListener {
+            startActivity(
+                Intent(this, FeedActivity::class.java)
+            )
         }
 
         //Conecto con Firestore para recuperar el nombre del usuario registrado

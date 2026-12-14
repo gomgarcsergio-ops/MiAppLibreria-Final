@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F7F0E6"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Crear publicación"
+            android:textColor="#7B2D3B"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="24dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="¿Qué quieres compartir con la comunidad?"
+            android:textColor="#7B2D3B"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tvLibroCompartido"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#7B2D3B"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:background="#FFFFFF"
+            android:padding="12dp"
+            android:visibility="gone"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/etTextoPublicacion"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:background="#FFFFFF"
+            android:gravity="top|start"
+            android:hint="Escribe tu recomendación, opinión o comentario sobre un libro..."
+            android:inputType="textMultiLine|textCapSentences"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp" />
+
+        <Button
+            android:id="@+id/btnSeleccionarImagen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Seleccionar imagen"
+            android:backgroundTint="#7B2D3B"
+            android:layout_marginBottom="12dp" />
+
+        <ImageView
+            android:id="@+id/ivVistaPreviaPublicacion"
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:scaleType="centerCrop"
+            android:contentDescription="Vista previa de la imagen seleccionada"
+            android:visibility="gone"
+            android:layout_marginBottom="16dp" />
+
+        <ProgressBar
+            android:id="@+id/progresoCrearPublicacion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btnPublicar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Publicar"
+            android:backgroundTint="#7B2D3B" />
+
+        <Button
+            android:id="@+id/btnCancelarPublicacion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cancelar"
+            android:backgroundTint="#7B2D3B" />
+
+    </LinearLayout>
+
+</ScrollView>

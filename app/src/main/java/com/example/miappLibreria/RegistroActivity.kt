@@ -114,7 +114,8 @@ class RegistroActivity : AppCompatActivity() {
                     //Se preparan los datos del perfil que se guardarán en Firestore
                     val perfil = hashMapOf(
                         "nombre" to nombre,
-                        "email" to correo,
+                        "descripcion" to "",
+                        "fotoUrl" to "",
                         "fechaRegistro" to FieldValue.serverTimestamp()
                     )
 

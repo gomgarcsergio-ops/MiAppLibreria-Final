@@ -1,5 +1,6 @@
 package com.example.miappLibreria
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -24,6 +25,7 @@ class DetalleLibroOnlineActivity : AppCompatActivity() {
         val textoDescripcion = findViewById<TextView>(R.id.textoDescripcionDetalle)
         val botonVolver = findViewById<Button>(R.id.botonVolverDetalle)
         val botonFavorito = findViewById<Button>(R.id.botonFavoritoDetalle)
+        val botonCompartir = findViewById<Button>(R.id.botonCompartirDetalle)
 
         //Aquí creo el ViewModel para que se pueda acceder a los datos guardados a través del repositorio
         val viewModel = ViewModelProvider(this)[LibrosOnlineViewModel::class.java]
@@ -40,7 +42,24 @@ class DetalleLibroOnlineActivity : AppCompatActivity() {
         if (claveLibro == null) {
             textoDescripcion.text = "No se ha podido identificar el libro"
             botonFavorito.isEnabled = false
+            botonCompartir.isEnabled = false
             return
+        }
+
+        //Abre la pantalla de creación de publicaciones con los datos del libro
+        botonCompartir.setOnClickListener {
+            val intentPublicacion = Intent(
+                this,
+                CrearPublicacionActivity::class.java
+            )
+
+            intentPublicacion.putExtra("libroKey", claveLibro)
+            intentPublicacion.putExtra(
+                "libroTitulo",
+                tituloLibro ?: "Título desconocido"
+            )
+
+            startActivity(intentPublicacion)
         }
 
         //Se consulta el estado del favorito para mostrar el texto correcto en el botón
